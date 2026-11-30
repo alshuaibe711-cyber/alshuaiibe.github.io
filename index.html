@@ -1355,6 +1355,19 @@ button,
 #giftModal .gift-final-btn{background:var(--ink)!important;color:var(--cream)!important;min-height:48px}
 body:has(#giftModal.show){overflow:hidden}
 
+
+/* Category image grid */
+#categoryFilters{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));width:100%;gap:20px 12px;overflow:visible;align-items:start;padding:10px 0 18px}
+#categoryFilters button,#categoryFilters button.active{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:0;border:0;background:transparent;color:var(--ink);white-space:normal;box-shadow:none;font-size:13px;line-height:1.4;text-align:center}
+#categoryFilters .category-circle{display:grid;place-items:center;width:100%;max-width:90px;aspect-ratio:1;border:1.5px solid var(--gold);border-radius:50%;overflow:hidden;background:var(--card);padding:3px;transition:box-shadow .2s,border-color .2s}
+#categoryFilters .category-circle img{width:100%;height:100%;object-fit:contain;border-radius:50%}
+#categoryFilters .category-circle svg{width:42%;height:42%;color:var(--ink)}
+#categoryFilters button.active .category-circle{border:2px solid var(--ink);box-shadow:0 0 0 2px var(--gold-soft)}
+#categoryFilters button.active .category-label{color:var(--gold);font-weight:900}
+#categoryFilters button:focus-visible{outline:2px solid var(--ink);outline-offset:4px;border-radius:8px}
+#categoryFilters .category-label{overflow-wrap:anywhere}
+@media(max-width:900px){#categoryFilters{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:640px){#categoryFilters{grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 8px}#categoryFilters button{font-size:11px}}
 </style>
 </head>
 
@@ -2293,9 +2306,32 @@ async function showBundleInfo(bundleId){
   }
 }
 function renderCategoryFilters(){
-  const buttons=[`<button class="${activeCategory==="الكل"?"active":""}" onclick="setCategory('الكل')">الكل</button>`];
-  categories.forEach(c=>buttons.push(`<button class="${activeCategory===c.name?"active":""}" onclick='setCategory(${JSON.stringify(c.name)})'>${escapeHTML(c.name)}</button>`));
-  $("categoryFilters").innerHTML=buttons.join("")
+  const root=$("categoryFilters");
+  const fragment=document.createDocumentFragment();
+  const icon='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>';
+  for(const category of [{name:"الكل"},...categories]){
+    const name=String(category.name||"");
+    if(!name)continue;
+    const button=document.createElement("button");
+    button.type="button";
+    button.classList.toggle("active",activeCategory===name);
+    button.setAttribute("aria-pressed",String(activeCategory===name));
+    const circle=document.createElement("span");circle.className="category-circle";circle.innerHTML=icon;
+    const raw=category.image_url||category.image||category.icon_url;
+    if(typeof raw==="string"&&raw.trim()){
+      try{
+        const url=new URL(raw,document.baseURI);
+        if(["https:","http:"].includes(url.protocol)){
+          const img=document.createElement("img");img.alt="";img.loading="lazy";img.decoding="async";
+          img.addEventListener("error",()=>{circle.innerHTML=icon;},{once:true});
+          circle.replaceChildren(img);img.src=url.href;
+        }
+      }catch(error){console.warn("Invalid category image",error);}
+    }
+    const label=document.createElement("span");label.className="category-label";label.textContent=name;
+    button.append(circle,label);button.addEventListener("click",()=>setCategory(name));fragment.append(button);
+  }
+  root.replaceChildren(fragment);
 }
 function setCategory(c){activeCategory=c;renderCategoryFilters();renderProducts()}
 function handleSearch(){searchText=$("searchInput").value.trim().toLowerCase();renderProducts()}
