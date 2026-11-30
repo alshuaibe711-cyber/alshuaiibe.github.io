@@ -1335,9 +1335,26 @@ button,
 .topbar .main-nav{grid-column:1/-1;justify-content:center}
 .slogan-strip{width:100%;overflow:hidden;background:var(--ink);color:var(--cream);padding:8px 0;direction:ltr;line-height:1.5}
 #heroTitle{display:block;width:max-content;min-width:100%;padding:0 12px;text-align:center;direction:rtl;white-space:nowrap;font-size:clamp(15px,3.8vw,20px);font-weight:700;animation:sloganRTL 12s linear infinite}
-@keyframes sloganRTL{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+@keyframes sloganRTL{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @media(prefers-reduced-motion:reduce){#heroTitle{animation:none;white-space:normal;width:100%}}
 #adSection{margin:0 0 22px!important}
+
+/* Gift launcher and dedicated gift screen */
+#giftStrip.gift-launch{display:flex;justify-content:flex-start;max-width:1180px;margin:0 auto 8px;padding:0 14px;background:none}
+.gift-launch button{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:9px 13px;font-size:13px;font-weight:700;min-height:44px}
+.gift-launch svg,#giftModal .gift-modal-head svg{width:22px;height:22px;flex:none}
+#giftModal.modal{inset:0!important;transform:none!important;width:100%!important;max-width:none!important;height:100vh!important;height:100dvh!important;max-height:none!important;border:0!important;border-radius:0!important;background:var(--cream)!important}
+#giftModal .gift-modal-head{background:var(--card)!important;color:var(--ink);border-bottom:1px solid var(--line);padding: max(14px,env(safe-area-inset-top)) 16px 14px!important}
+#giftModal .gift-modal-head h3{display:flex;align-items:center;gap:9px;font-size:22px!important}
+#giftModal .gift-modal-head .close-btn{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:12px;color:var(--ink)}
+#giftModal .gift-modal-body{width:100%;max-width:850px;margin:auto;padding:16px!important;padding-bottom:max(24px,env(safe-area-inset-bottom))!important}
+#giftModal .gift-modal-intro,#giftModal .gift-summary{background:var(--card)!important;color:var(--ink);border:1px solid var(--line)}
+.gift-page-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 20px}
+.gift-page-nav button{min-height:44px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-size:13px;font-weight:700}
+#giftModal input,#giftModal select,#giftModal textarea,#giftModal .gift-product-check{background:var(--card)!important;color:var(--ink)!important;border-color:var(--line)!important}
+#giftModal .gift-final-btn{background:var(--ink)!important;color:var(--cream)!important;min-height:48px}
+body:has(#giftModal.show){overflow:hidden}
+
 </style>
 </head>
 
@@ -1364,28 +1381,7 @@ button,
 
 <section id="adSection" class="ad-section"><a id="adLink" target="_blank" rel="noopener noreferrer"><div id="adWrap" class="ad-wrap"></div></a></section>
 
-<!-- NEW: GIFT STRIP -->
-<section id="giftStrip" class="gift-strip">
-  <div class="gift-showcase">
-    <div>
-      <div class="gift-kicker">✨ هدية بتفاصيلك أنت</div>
-      <h3>حوّل عطرك إلى هدية لا تُنسى 🎁</h3>
-      <p>اختر العطر أو مجموعة من المنتجات، وحدد التغليف، واكتب رسالتك الخاصة، وأدخل بيانات المستلم. نحن نهتم بالتفاصيل لتصل هديتك بصورة تليق بمن تحب.</p>
-      <div class="gift-steps">
-        <div class="gift-step"><span class="gift-step-icon">🛍️</span><strong>اختر المنتجات</strong><small>عطر أو أكثر</small></div>
-        <div class="gift-step"><span class="gift-step-icon">🎀</span><strong>اختر التغليف</strong><small>لمسة أنيقة</small></div>
-        <div class="gift-step"><span class="gift-step-icon">💌</span><strong>اكتب رسالتك</strong><small>بطاقة خاصة</small></div>
-        <div class="gift-step"><span class="gift-step-icon">🚚</span><strong>بيانات المستلم</strong><small>جاهزة للتوصيل</small></div>
-      </div>
-    </div>
-    <div class="gift-cta-card">
-      <div class="gift-cta-icon">🎁</div>
-      <strong>اصنع هديتك الآن</strong>
-      <p>خطوات بسيطة لتجهيز هدية عطرية مميزة من متجر الشعيبي.</p>
-      <button class="btn gold" type="button" onclick="openGiftBuilder()">ابدأ تجهيز الهدية</button>
-    </div>
-  </div>
-</section>
+<div id="giftStrip" class="gift-launch"><button type="button" onclick="openGiftBuilder()" aria-label="صنع هدية"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H7.5A2.5 2.5 0 1 1 10 5.5L12 8Zm0 0h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z"/></svg><span>صنع هدية</span></button></div>
 
 <!-- NEW: BUNDLES -->
 <section class="section" id="bundlesSection">
@@ -1484,20 +1480,21 @@ button,
 </div>
 
 <!-- NEW: GIFT BUILDER -->
-<div id="giftModal" class="modal">
+<div id="giftModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="giftPageTitle">
   <div class="gift-modal-head">
-    <div><h3>🎁 جهّز هديتك</h3><div class="hint">هدية عطرية بتفاصيل تختارها بنفسك</div></div>
-    <button class="close-btn" type="button" onclick="closeGiftBuilder()">✕</button>
+    <div><h3 id="giftPageTitle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v9h14v-9M12 8v13M12 8H7.5A2.5 2.5 0 1 1 10 5.5L12 8Zm0 0h4.5A2.5 2.5 0 1 0 14 5.5L12 8Z"/></svg> صنع هدية</h3><div class="hint">هدية عطرية بتفاصيل تختارها بنفسك</div></div>
+    <button class="close-btn" type="button" onclick="closeGiftBuilder()" aria-label="العودة إلى المتجر"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
   </div>
   <div class="gift-modal-body">
     <div class="gift-modal-intro">اختر منتجًا واحدًا أو عدة منتجات، ثم أكمل التغليف وبيانات المرسل والمستلم ورسالة بطاقة الإهداء.</div>
-    <label>1 — اختر منتجات الهدية</label>
+    <div class="gift-page-nav"><button type="button" onclick="document.getElementById('giftStepProducts').scrollIntoView({block:'start',behavior:'smooth'})">اختيار المنتجات</button><button type="button" onclick="document.getElementById('giftStepWrap').scrollIntoView({block:'start',behavior:'smooth'})">نوع التغليف</button><button type="button" onclick="document.getElementById('giftStepPeople').scrollIntoView({block:'start',behavior:'smooth'})">بيانات المستلم</button><button type="button" onclick="document.getElementById('giftStepMessage').scrollIntoView({block:'start',behavior:'smooth'})">بطاقة الإهداء</button></div>
+    <label id="giftStepProducts">1 — اختر منتجات الهدية</label>
     <div id="giftProducts" class="gift-products"></div>
 
-    <label>2 — اختر نوع التغليف</label>
+    <label id="giftStepWrap" for="giftWrap">2 — اختر نوع التغليف</label>
     <select id="giftWrap" onchange="renderGiftSummary()"></select>
 
-    <label>3 — بيانات المرسل والمستلم</label>
+    <label id="giftStepPeople">3 — بيانات المرسل والمستلم</label>
     <div class="gift-party-grid">
       <div><label>اسم المرسل</label><input id="giftSenderName" type="text" placeholder="اسمك"></div>
       <div><label>رقم المرسل</label><input id="giftSenderPhone" type="tel" placeholder="رقم التواصل"></div>
@@ -1505,11 +1502,11 @@ button,
       <div><label>رقم المستلم</label><input id="giftRecipientPhone" type="tel" placeholder="رقم المستلم"></div>
     </div>
 
-    <label>4 — رسالتك على بطاقة الهدية</label>
+    <label id="giftStepMessage" for="giftCardText">4 — رسالتك على بطاقة الهدية</label>
     <textarea id="giftCardText" placeholder="اكتب كلماتك الجميلة هنا..."></textarea>
 
     <div id="giftSummary" class="gift-summary"></div>
-    <button class="btn gold gift-final-btn" type="button" onclick="addGiftToCart()">🎁 أضف الهدية إلى السلة</button>
+    <button class="btn gold gift-final-btn" type="button" onclick="addGiftToCart()">أضف الهدية إلى السلة</button>
   </div>
 </div>
 
@@ -1738,7 +1735,7 @@ function applySettings(){
   const wm=designSettings.watermarkUrl||"";if(wm){$("watermark").style.backgroundImage=`url("${wm}")`;$("watermark").style.backgroundSize="180px auto";$("watermark").style.opacity=String(designSettings.watermarkOpacity??.1);$("watermark").style.display="block"}else $("watermark").style.display="none";
   $("heroTitle").textContent=generalSettings.sloganTitle||"صُنعت لمن يبحث عن الاختلاف";$("aboutText").textContent=generalSettings.aboutText||(getStoreEyebrow()+"، وجهتك للمنتجات المختارة بعناية.");
   const es=generalSettings.enableSearch!==false,eo=generalSettings.enableSort!==false;$("headerSearch").style.display=es?"inline-flex":"none";$("searchWrap").style.display=es?"block":"none";$("sortWrap").style.display=eo?"block":"none";$("tools").style.display=(es||eo)?"flex":"none";$("favoriteNav").style.display=generalSettings.featureWish!==false?"inline-flex":"none";$("reviewsSection").style.display=generalSettings.featureReviews===false?"none":"block";
-  $("giftStrip").style.display=giftSettings.enabled===false?"none":"grid";
+  $("giftStrip").style.display=giftSettings.enabled===false?"none":"flex";
   applyStoreIdentity();applySEO();renderSocials();renderFooterInfo();renderCheckoutPaymentMethods();setupPWA();renderAdvertisement()
 }
 function applySEO(){const title=generalSettings.seoTitle||getStoreEyebrow(),desc=generalSettings.seoDescription||generalSettings.sloganDesc||getStoreEyebrow();document.title=title+" | "+getStoreNameEn();$("metaDesc").setAttribute("content",desc);$("ogTitle").setAttribute("content",title);$("ogDesc").setAttribute("content",desc)}
